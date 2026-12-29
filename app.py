@@ -117,7 +117,7 @@ def validate_report(data):
 
 @app.get("/")
 def home():
-    return jsonify({"name": "CampusLoop API", "status": "running", "docs": "/api/health"})
+    return send_from_directory(BASE_DIR, "index.html")
 
 @app.get("/api/health")
 def health():
