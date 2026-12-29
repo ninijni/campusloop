@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f2">
+  <title>Add event | CampusLoop</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="add-event">
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">C</span><span>Campus<span class="brand-light">Loop</span></span></a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link" href="index.html">Overview</a>
+      <a class="nav-link" href="events.html">Events</a>
+      <a class="nav-link" href="reports.html">Activity reports</a>
+    </nav>
+    <a class="button button-small" href="add-event.html">+ Add event</a>
+  </header>
+
+  <main class="page-wrap form-page">
+    <section class="page-heading compact-heading">
+      <div><p class="eyebrow">CAMPUS CALENDAR</p><h1 id="event-form-title">Add an <span>event</span></h1><p class="lede">Put the details in one place. You can update them later.</p></div>
+      <a class="text-link back-link" href="events.html">← Back to events</a>
+    </section>
+    <form class="form-panel" id="event-form">
+      <div class="form-section-title"><span class="step-number">01</span><div><h2>Event details</h2><p>Give the activity a name and a home on the calendar.</p></div></div>
+      <div class="form-grid">
+        <label class="field field-wide">Event title <span class="required-mark">*</span><input name="title" type="text" maxlength="90" placeholder="e.g. Design Thinking Workshop" required></label>
+        <label class="field">Type <span class="required-mark">*</span><select name="type" required><option value="">Choose an event type</option><option>Workshop</option><option>Seminar</option><option>Technical Event</option></select></label>
+        <label class="field">Department <span class="required-mark">*</span><input name="department" type="text" maxlength="70" placeholder="e.g. Computer Science" required></label>
+        <label class="field">Date <span class="required-mark">*</span><input name="date" type="date" required></label>
+        <label class="field">Time <span class="required-mark">*</span><input name="time" type="time" required></label>
+        <label class="field">Venue <span class="required-mark">*</span><input name="venue" type="text" maxlength="90" placeholder="Building or room" required></label>
+        <label class="field">Coordinator <span class="required-mark">*</span><input name="coordinator" type="text" maxlength="70" placeholder="Coordinator name" required></label>
+        <label class="field">Speaker<input name="speaker" type="text" maxlength="90" placeholder="Optional"></label>
+        <label class="field">Number of participants <span class="required-mark">*</span><input name="participants" type="number" min="0" max="100000" placeholder="0" required></label>
+        <label class="field field-wide">Description<textarea name="description" rows="4" maxlength="500" placeholder="A short note about the event"></textarea></label>
+      </div>
+      <div class="form-actions"><p><span class="required-mark">*</span> Required fields</p><button class="button" type="submit" id="event-submit">Save event <span aria-hidden="true">→</span></button></div>
+      <p class="form-message" id="event-message" role="status"></p>
+    </form>
+    <footer class="site-footer"><span>CampusLoop</span><span>College Event and Activity Management System</span></footer>
+  </main>
+</body>
+</html>

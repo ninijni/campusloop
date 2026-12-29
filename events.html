@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f2">
+  <title>Events | CampusLoop</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="events">
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">C</span><span>Campus<span class="brand-light">Loop</span></span></a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link" href="index.html">Overview</a>
+      <a class="nav-link active" href="events.html">Events</a>
+      <a class="nav-link" href="reports.html">Activity reports</a>
+    </nav>
+    <a class="button button-small" href="add-event.html">+ Add event</a>
+  </header>
+
+  <main class="page-wrap">
+    <section class="page-heading compact-heading">
+      <div><p class="eyebrow">CAMPUS CALENDAR</p><h1>Events <span>& activities</span></h1><p class="lede">Plan, update, and keep every campus activity in view.</p></div>
+      <a class="button" href="add-event.html">+ Add event</a>
+    </section>
+    <section class="content-section table-section">
+      <div class="toolbar event-toolbar">
+        <label class="search-field"><span class="sr-only">Search by title</span><input id="event-search" type="search" placeholder="Search by title..."></label>
+        <label class="filter-field"><span class="sr-only">Filter by event type</span><select id="event-type"><option value="all">All types</option><option>Workshop</option><option>Seminar</option><option>Technical Event</option></select></label>
+        <label class="filter-field"><span class="sr-only">Filter by department</span><select id="event-department"><option value="all">All departments</option></select></label>
+        <label class="filter-field date-filter"><span class="sr-only">Filter by date</span><input id="event-date" type="date" aria-label="Filter by date"></label>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table events-table"><thead><tr><th>Event</th><th>Type</th><th>Date & time</th><th>Department</th><th>Venue</th><th>Coordinator</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="events-body"></tbody></table>
+      </div>
+      <p class="table-count" id="event-count"></p>
+    </section>
+    <dialog class="detail-dialog" id="event-dialog"><div class="dialog-heading"><h2 id="event-dialog-title">Event details</h2><button class="icon-button" type="button" data-close-dialog aria-label="Close">×</button></div><div class="dialog-content" id="event-dialog-content"></div></dialog>
+    <footer class="site-footer"><span>CampusLoop</span><span>College Event and Activity Management System</span></footer>
+  </main>
+</body>
+</html>

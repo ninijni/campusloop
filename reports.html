@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f2">
+  <title>Activity reports | CampusLoop</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="reports">
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">C</span><span>Campus<span class="brand-light">Loop</span></span></a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link" href="index.html">Overview</a>
+      <a class="nav-link" href="events.html">Events</a>
+      <a class="nav-link active" href="reports.html">Activity reports</a>
+    </nav>
+    <a class="button button-small" href="add-event.html">+ Add event</a>
+  </header>
+
+  <main class="page-wrap">
+    <section class="page-heading compact-heading">
+      <div><p class="eyebrow">AFTER THE EVENT</p><h1>Activity <span>reports</span></h1><p class="lede">Record objectives, outcomes, and feedback from campus activities.</p></div>
+      <a class="button" href="#new-report">+ Log a report</a>
+    </section>
+    <section class="report-summary" aria-label="Report totals">
+      <div><span class="summary-label">Reports recorded</span><strong id="report-total">0</strong></div>
+      <div><span class="summary-label">Events covered</span><strong id="report-covered">0</strong></div>
+      <div><span class="summary-label">Reports this month</span><strong id="report-month">0</strong></div>
+    </section>
+    <section class="content-section table-section reports-table-section">
+      <div class="section-heading"><div><p class="eyebrow">ACTIVITY LOG</p><h2>Recent reports</h2></div></div>
+      <div class="table-scroll"><table class="data-table report-table"><thead><tr><th>Event</th><th>Type</th><th>Objectives</th><th>Summary</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="reports-body"></tbody></table></div>
+      <p class="table-count" id="report-count"></p>
+    </section>
+    <section class="form-panel report-form-panel" id="new-report">
+      <div class="form-section-title"><span class="step-number">+</span><div><h2 id="report-form-heading">Log an activity report</h2><p>Choose an event and capture what happened.</p></div></div>
+      <form id="report-form">
+        <div class="form-grid">
+          <label class="field field-wide">Event <span class="required-mark">*</span><select name="eventId" id="report-event" required><option value="">Choose an event</option></select></label>
+          <div class="field-wide draft-actions"><button class="button button-secondary" type="button" id="generate-draft" disabled>Generate Report Draft</button><span class="draft-message" id="draft-message" role="status">Choose an event to generate a draft.</span></div>
+          <label class="field field-wide">Objectives <span class="required-mark">*</span><textarea name="objectives" rows="3" maxlength="700" placeholder="What did the event aim to achieve?" required></textarea></label>
+          <label class="field field-wide">Summary <span class="required-mark">*</span><textarea name="summary" rows="3" maxlength="900" placeholder="Summarize the event." required></textarea></label>
+          <label class="field field-wide">Outcomes <span class="required-mark">*</span><textarea name="outcomes" rows="3" maxlength="900" placeholder="What were the results or learnings?" required></textarea></label>
+          <label class="field field-wide">Feedback<textarea name="feedback" rows="3" maxlength="700" placeholder="Comments from attendees or organizers (optional)"></textarea></label>
+        </div>
+        <div class="form-actions"><div class="form-action-copy"><p><span class="required-mark">*</span> Required fields</p><button class="text-button" type="button" id="cancel-report-edit" hidden>Cancel edit</button></div><button class="button" type="submit" id="report-submit">Save report <span aria-hidden="true">→</span></button></div>
+        <p class="form-message" id="report-message" role="status"></p>
+      </form>
+    </section>
+    <dialog class="detail-dialog" id="report-dialog"><div class="dialog-heading"><h2 id="report-dialog-title">Report details</h2><button class="icon-button" type="button" data-close-dialog aria-label="Close">×</button></div><div class="dialog-content" id="report-dialog-content"></div></dialog>
+    <section class="print-only" id="print-report" aria-hidden="true"></section>
+    <footer class="site-footer"><span>CampusLoop</span><span>College Event and Activity Management System</span></footer>
+  </main>
+</body>
+</html>
